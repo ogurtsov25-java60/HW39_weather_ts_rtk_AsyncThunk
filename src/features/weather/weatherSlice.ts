@@ -1,13 +1,21 @@
 import {createSlice} from "@reduxjs/toolkit";
 import type {WeatherInfo} from "../../utils/types";
+import {fetchWeather} from "../api/weatherActions.ts";
+
 
 const weatherSlice = createSlice({
     name: 'weather',
     initialState: {} as WeatherInfo,
-    reducers: {
-        setWeather: (_state, action) => action.payload,
+    reducers: {},
+    extraReducers: builder => {
+        builder
+            .addCase(fetchWeather.pending, () => {
+            })
+            .addCase(fetchWeather.rejected, () => {
+            })
+            .addCase(fetchWeather.fulfilled, (_state, action) => action.payload)
     }
 })
 
-export const {setWeather} = weatherSlice.actions;
+
 export default weatherSlice.reducer;
